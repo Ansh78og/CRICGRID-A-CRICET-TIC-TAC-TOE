@@ -4,7 +4,7 @@ export const GAME_MODES = [
     "ipl",
     "bbl",
     "international_all_time",
-    "international_retired",
+    
     "international_mixed"
 ];
 
@@ -39,10 +39,10 @@ export async function generateGrid(mode = "ipl") {
 }
 
 export async function getGameModes() {
-
     const { data, error } = await supabase
         .from("game_modes")
         .select("*")
+        .neq("id", "international_retired")
         .order("sort_order");
 
     if (error) {
