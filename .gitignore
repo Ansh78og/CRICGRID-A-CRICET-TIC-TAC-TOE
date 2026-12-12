@@ -8,3 +8,24 @@ dist/
 backend-review/
 upload/
 cricgrid-frontend*.zip
+
+.vercel
+.env*
+
+.env.local.backup
+
+# CRICGRID Development Backups
+*.bak
+backups/
+
+# Environment Variables
+.env
+.env.*
+!.env.example
+
+# Local Deployment Configuration
+.vercel/
+
+# Dependencies and Build
+node_modules/
+dist/

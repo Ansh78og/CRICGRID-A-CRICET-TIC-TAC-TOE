@@ -1,28 +1,33 @@
 {
-  "name": "cricgrid-frontend",
-  "private": true,
-  "version": "0.1.0",
-  "type": "module",
-  "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "preview": "vite preview"
-  },
-  "dependencies": {
-    "@supabase/supabase-js": "^2.120.0",
-    "framer-motion": "^12.6.2",
-    "lucide-react": "^0.468.0",
-    "react": "^19.1.0",
-    "react-dom": "^19.1.0",
-    "react-router-dom": "^7.6.2"
-  },
-  "devDependencies": {
-    "@tailwindcss/vite": "^4.1.0",
-    "@vitejs/plugin-react": "^4.3.4",
-    "tailwindcss": "^4.1.0",
-    "vite": "^6.2.0"
-  },
-  "engines": {
-    "node": ">=22"
-  }
+    "name": "cricgrid-frontend",
+    "private": true,
+    "version": "0.1.0",
+    "type": "module",
+    "scripts": {
+        "dev": "concurrently -k \"npm run dev:frontend\" \"npm run dev:backend\"",
+        "dev:frontend": "vite",
+        "dev:backend": "node local-server.js",
+        "build": "vite build",
+        "preview": "vite preview"
+    },
+    "dependencies": {
+        "@supabase/supabase-js": "^2.120.0",
+        "dotenv": "^18.0.10",
+        "framer-motion": "^12.6.2",
+        "lucide-react": "^0.468.0",
+        "react": "^19.1.0",
+        "react-dom": "^19.1.0",
+        "react-router-dom": "^7.6.2"
+    },
+    "devDependencies": {
+        "@tailwindcss/vite": "^4.1.0",
+        "@vitejs/plugin-react": "^4.3.4",
+        "concurrently": "^10.1.0",
+        "express": "^5.3.0",
+        "tailwindcss": "^4.1.0",
+        "vite": "^6.2.0"
+    },
+    "engines": {
+        "node": ">=22"
+    }
 }

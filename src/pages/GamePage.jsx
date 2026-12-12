@@ -4,6 +4,9 @@ import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import SiteHeader from '../components/SiteHeader.jsx'
 import GameBoard from '../components/GameBoard.jsx'
+import AnswerFeedback from '../components/AnswerFeedback.jsx'
+import { createFeedback, getCriteriaText } from '../utils/answerFeedback.js'
+import '../ai.css'
 import PlayerSearchModal from '../components/PlayerSearchModal.jsx'
 import useOnlineRoom from '../hooks/useOnlineRoom.js'
 import { CricketGame, ensureAuthentication, reconnectToRoom, resignMatch, submitOnlineMove } from '../services/gameApi.js'
@@ -27,6 +30,7 @@ export default function GamePage() {
   const [localError, setLocalError] = useState('')
   const [selection, setSelection] = useState(null)
   const [toast, setToast] = useState(null)
+  const [feedback, setFeedback] = useState(null)
   const [busy, setBusy] = useState(false)
   const [localSeconds, setLocalSeconds] = useState(localConfig?.timer || 0)
   const [, setClockTick] = useState(Date.now())
@@ -102,6 +106,12 @@ export default function GamePage() {
     return () => window.clearTimeout(timeout)
   }, [toast])
 
+  useEffect(() => {
+    if (!feedback) return
+    const timeout = window.setTimeout(() => setFeedback(null), 2000)
+    return () => window.clearTimeout(timeout)
+  }, [feedback])
+
   const gameState = isOnline ? room : localState
   const isLoading = isOnline ? onlineLoading : localLoading
   const error = onlineError || localError
@@ -143,6 +153,16 @@ export default function GamePage() {
       if (isOnline) {
         // Online validity and turn ownership are decided only by the backend.
         const result = await submitOnlineMove(room.id, selection.index, player.id, room.turn_started_at)
+
+        if (result.success !== false && typeof result.correct === "boolean") {
+          setFeedback(createFeedback({
+            type: result.correct ? "correct" : "wrong",
+            actor: playerNames[currentColor],
+            player,
+            criteria: getCriteriaText(gameState.grid, selection.index),
+            message: result.correct ? "Square claimed!" : "Incorrect answer. Turn lost."
+          }))
+        }
         setSelection(null)
         setToast({ tone: result.correct ? 'correct' : 'wrong', text: result.message || (result.correct ? 'Square claimed.' : 'Incorrect answer. Turn lost.') })
         const updated = await refresh(true)
@@ -159,6 +179,16 @@ export default function GamePage() {
           setToast({ tone: 'wrong', text: result.message || 'This move could not be submitted.' })
           return
         }
+        if (typeof result.correct === "boolean") {
+          setFeedback(createFeedback({
+            type: result.correct ? "correct" : "wrong",
+            actor: playerNames[currentColor],
+            player,
+            criteria: getCriteriaText(gameState.grid, selection.index),
+            message: result.correct ? "Square claimed!" : "Incorrect answer. Turn lost."
+          }))
+        }
+
         setLocalState(nextState)
         setLocalSeconds(localConfig.timer || 0)
         setToast({ tone: result.correct ? 'correct' : 'wrong', text: result.message })
@@ -233,7 +263,9 @@ export default function GamePage() {
           </aside>
         </div> : <section className="game-board-panel loading-panel">The game grid is unavailable. {localError || 'Return to setup and try again.'}</section>}
 
-        {toast && <motion.div className={`game-toast toast-${toast.tone}`} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }}><span>{toast.tone === 'correct' ? '✓' : toast.tone === 'wrong' ? '!' : '◷'}</span>{toast.text}</motion.div>}
+        {toast && !feedback && <motion.div className={`game-toast toast-${toast.tone}`} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }}><span>{toast.tone === 'correct' ? '✓' : toast.tone === 'wrong' ? '!' : '◷'}</span>{toast.text}</motion.div>}
+        <AnswerFeedback feedback={feedback} />
+
         <PlayerSearchModal open={Boolean(selection)} selection={selection} usedPlayerIds={usedPlayerIds} busy={busy} onClose={() => setSelection(null)} onConfirm={handleConfirm} />
       </main>
     </>

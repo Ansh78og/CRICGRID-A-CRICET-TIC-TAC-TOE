@@ -27,7 +27,7 @@ export default function HomePage() {
               Cricket knowledge meets tactical play. Find the player who fits the square, outthink your rival, and own the board.
             </motion.p>
             <motion.div className="hero-actions" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: .32 }}>
-              <Link className="button button-primary button-large" to="/local">Start a game <ArrowRight size={18} /></Link>
+              <Link className="button button-primary button-large" to="/play">Start a game <ArrowRight size={18} /></Link>
               <a className="text-link" href="#how-to-play">How it works <ArrowDownRight size={16} /></a>
             </motion.div>
             <div className="hero-proof"><div className="mini-avatars"><span>VK</span><span>ABD</span><span>MS</span></div><p><b>Know your cricket?</b><br />Prove it on the grid.</p></div>
@@ -77,8 +77,9 @@ export default function HomePage() {
 
         <section className="section modes-section" id="modes">
           <div className="container">
-            <div className="section-heading"><div><span className="eyebrow">PICK YOUR ARENA</span><h2>Two ways to play.</h2></div><p>Challenge a friend online or face off side by side.</p></div>
+            <div className="section-heading"><div><span className="eyebrow">PICK YOUR ARENA</span><h2>Three ways to play.</h2></div><p>Challenge the AI, play online, or face off side by side.</p></div>
             <div className="mode-grid">
+              <ModeCard to="/campaign" number="03" title="Campaign" description="Test your knowledge against CRICGRID AI and conquer endless levels." icon={Zap} detail="PLAY VS AI" />
               <ModeCard to="/online" number="01" title="Online multiplayer" description="Create a room, invite a friend, and go head-to-head from anywhere." icon={Globe2} detail="PLAY ONLINE" accent />
               <ModeCard to="/local" number="02" title="Local multiplayer" description="One device. Two players. Set up a quick match and pass it back." icon={Users} detail="SAME DEVICE" />
             </div>
@@ -94,7 +95,7 @@ export default function HomePage() {
 
         <section className="section rules-section" id="rules">
           <div className="container rules-panel">
-            <div><span className="eyebrow">THE RULEBOOK</span><h2>Cricket logic.<br /><span>Classic strategy.</span></h2><p>Every answer needs to satisfy both labels. Choose carefully: a player can only be used once in a match, and a wrong answer passes the turn.</p><Link to="/local" className="button button-outline">Got it — let’s play <ArrowUpRight size={16} /></Link></div>
+            <div><span className="eyebrow">THE RULEBOOK</span><h2>Cricket logic.<br /><span>Classic strategy.</span></h2><p>Every answer needs to satisfy both labels. Choose carefully: a player can only be used once in a match, and a wrong answer passes the turn.</p><Link to="/play" className="button button-outline">Got it — let’s play <ArrowUpRight size={16} /></Link></div>
             <div className="rules-list"><div><b>01</b><span><strong>Match both criteria</strong><small>The player must fit the row and column on the selected square.</small></span></div><div><b>02</b><span><strong>One player, one square</strong><small>Once a cricketer is on the board, they cannot be picked again.</small></span></div><div><b>03</b><span><strong>Three in a line wins</strong><small>Complete a row, column, or diagonal before your opponent.</small></span></div></div>
           </div>
         </section>

@@ -68,9 +68,13 @@ export default function SiteHeader() {
             </>
           )}
 
+          <Link to="/leaderboard" onClick={() => setOpen(false)}>
+            Leaderboard
+          </Link>
+
           <Link
             className="nav-play"
-            to="/local"
+            to="/play"
             onClick={() => setOpen(false)}
           >
             <span>Play now</span>
