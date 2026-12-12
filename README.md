@@ -2,6 +2,14 @@
 
 Responsive React + Vite interface for the supplied Supabase backend. The page layout and dark red/black visual design are preserved; mode selection, generated grids, player search, answer validation, rooms, turn state, timers, and rematches now use the backend service contracts.
 
+[![Play CRICGRID](https://img.shields.io/badge/PLAY_NOW-CRICGRID.ONLINE-FF0033?style=for-the-badge&logo=googlechrome&logoColor=white)](https://www.cricgrid.online)
+
+## 🌐 Live Website
+
+**[Play CRICGRID Now](https://www.cricgrid.online)**
+
+Challenge your friends. Test your cricket knowledge. Own the grid.
+
 ## Configure and run
 
 Use Node.js 22 or newer. Copy `.env.example` to `.env.local`, then fill in the Supabase project URL and **publishable** key supplied by the backend owner. Never put a service-role/secret key in a `VITE_` variable or browser code. Anonymous sign-in must be enabled in Supabase.
@@ -9,7 +17,7 @@ Use Node.js 22 or newer. Copy `.env.example` to `.env.local`, then fill in the S
 ```powershell
 npm install
 npm run dev
-```
+```de
 
 Create a production build with `npm run build`.
 
