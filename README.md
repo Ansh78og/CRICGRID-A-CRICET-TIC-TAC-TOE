@@ -4,6 +4,39 @@ Responsive React + Vite interface for the supplied Supabase backend. The page la
 
 [![Play CRICGRID](https://img.shields.io/badge/PLAY_NOW-CRICGRID.ONLINE-FF0033?style=for-the-badge&logo=googlechrome&logoColor=white)](https://www.cricgrid.online)
 
+## 👨‍💻 Meet the Developers
+
+### Divyansh Gala — Backend Developer
+
+Responsible for backend architecture, database design,
+game logic, Supabase integration, real-time multiplayer,
+API development, testing and deployment.
+
+[![GitHub](https://img.shields.io/badge/GitHub-Ansh78og-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Ansh78og/)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Divyansh_Gala-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/ansh78/)
+
+---
+
+### Utkarsh Thakur — Frontend Developer
+
+Responsible for frontend architecture, UI/UX design,
+responsive layouts, interactive gameplay and
+frontend-backend integration.
+
+[![GitHub](https://img.shields.io/badge/GitHub-codexUtkarsh2006-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/codexUtkarsh2006)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Utkarsh_Thakur-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/utkarsh-dev04/)
+
+---
+
+<div align="center">
+
+**Built collaboratively by Divyansh Gala & Utkarsh Thakur**
+
+🏏 **Know your cricket. Name the legends. Own the grid.**
+
+[Play CRICGRID](https://www.cricgrid.online)
+
+</div>
 ## 🌐 Live Website
 
 **[Play CRICGRID Now](https://www.cricgrid.online)**
